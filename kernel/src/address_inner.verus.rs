@@ -154,6 +154,7 @@ pub broadcast proof fn lemma_align_up_requires<A: AddressSpec>(
     }
 }
 
+#[verifier::prophetic]
 pub open spec fn addr_align_up_impl<A: AddressSpec>(addr: A, align: InnerAddr, ret: A) -> bool {
     &&& exists|iaddr: InnerAddr, iret: InnerAddr|
         {
@@ -163,6 +164,7 @@ pub open spec fn addr_align_up_impl<A: AddressSpec>(addr: A, align: InnerAddr, r
         }
 }
 
+#[verifier::prophetic]
 pub open spec fn addr_align_up_ens<A: AddressSpec>(addr: A, align: InnerAddr, ret: A) -> bool {
     exists|iaddr: InnerAddr, iret: InnerAddr|
         {
@@ -172,7 +174,8 @@ pub open spec fn addr_align_up_ens<A: AddressSpec>(addr: A, align: InnerAddr, re
         }
 }
 
-#[verifier(inline)]
+#[verifier::inline]
+#[verifier::prophetic]
 pub open spec fn addr_align_down_ens<A: AddressSpec>(addr: A, align: InnerAddr, ret: A) -> bool {
     exists|iaddr: InnerAddr, iret: InnerAddr|
         {

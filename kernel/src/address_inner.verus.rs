@@ -126,6 +126,7 @@ pub open spec fn align_requires(align: InnerAddr) -> bool {
     crate::utils::util::align_requires(align as u64)
 }
 
+#[verifier::prophetic]
 pub open spec fn addr_align_up_requires<A: AddressSpec>(addr: A, align: InnerAddr) -> bool {
     &&& align_requires(align)
     &&& 0 < align
@@ -185,7 +186,8 @@ pub open spec fn is_aligned_spec(val: InnerAddr, align: InnerAddr) -> bool {
     val % align == 0
 }
 
-#[verifier(inline)]
+#[verifier::inline]
+#[verifier::prophetic]
 pub open spec fn addr_is_aligned_ens<A: AddressSpec>(addr: A, align: InnerAddr, ret: bool) -> bool {
     exists_into(addr, |inner| is_aligned_spec(inner, align) == ret)
 }

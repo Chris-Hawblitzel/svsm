@@ -443,6 +443,7 @@ impl vstd::std_specs::ops::AddSpecImpl<InnerAddr> for PhysAddr {
 }
 
 /// Assumptions for PartialOrd since it is derived.
+#[verifier::assume_external_impl]
 impl vstd::std_specs::cmp::PartialOrdSpecImpl<VirtAddr> for VirtAddr {
     open spec fn obeys_partial_cmp_spec() -> bool {
         true
@@ -454,6 +455,7 @@ impl vstd::std_specs::cmp::PartialOrdSpecImpl<VirtAddr> for VirtAddr {
 }
 
 /// Assumptions for PartialOrd since it is derived.
+#[verifier::assume_external_impl]
 impl vstd::std_specs::cmp::PartialOrdSpecImpl<PhysAddr> for PhysAddr {
     open spec fn obeys_partial_cmp_spec() -> bool {
         true
@@ -472,6 +474,7 @@ pub assume_specification[ <VirtAddr as PartialEq<VirtAddr>>::eq ](
 ;
 
 /// Assumptions for PartialEq since it is derived.
+#[verifier::assume_external_impl]
 impl vstd::std_specs::cmp::PartialEqSpecImpl<VirtAddr> for VirtAddr {
     open spec fn obeys_eq_spec() -> bool {
         true
@@ -490,6 +493,7 @@ pub assume_specification[ <PhysAddr as PartialEq<PhysAddr>>::eq ](
 ;
 
 /// Assumptions for PartialEq since it is derived.
+#[verifier::assume_external_impl]
 impl vstd::std_specs::cmp::PartialEqSpecImpl<PhysAddr> for PhysAddr {
     open spec fn obeys_eq_spec() -> bool {
         true

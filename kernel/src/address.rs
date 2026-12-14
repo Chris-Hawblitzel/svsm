@@ -315,6 +315,7 @@ impl Address for PhysAddr {}
 #[verus_verify]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
 #[verifier::external_derive(PartialEq)]
+#[verifier::external_derive(PartialOrd)]
 #[repr(transparent)]
 pub struct VirtAddr(InnerAddr);
 

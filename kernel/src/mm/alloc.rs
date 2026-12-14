@@ -1378,7 +1378,7 @@ impl HeapMemoryRegion {
 
         // Keep the block below so that `proof_with!` works on the loop.
         // Tell clippy not to complain on the apparently unnecessary block.
-        proof_with!(|= Tracked(&mut perm));
+        proof_with!(|= Tracked::<&mut PgUnitPerm<DeallocUnit>>(&mut perm));
         #[allow(clippy::unnecessary_operation)]
         {
             while let Ok(new_pfn) = self.try_to_merge_page(pfn, order) {
